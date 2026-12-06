@@ -1,0 +1,14 @@
+import SearchView from "@/components/SearchView";
+import TopNav from "@/components/TopNav";
+
+export default function SearchPage() {
+  return (
+    <main>
+      <TopNav tone="paper" />
+
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-14 md:py-16">
+        <SearchView />
+      </div>
+    </main>
+  );
+}

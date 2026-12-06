@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# database lokal + foto simpanan pengguna
+data/
+
+# lampiran chat (sumber foto hero diambil dari sini)
+.cloud-attachments/
+
+.env*.local
+*.log
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/

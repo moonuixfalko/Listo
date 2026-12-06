@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Listo — Warm espresso / dark roast + tan + cream
+   Font dari folder font/ pemilik proyek:
+   TT Ramillas (judul bagian + italic) · Aileron (nav, label, harga)
+   Hello Paris Sans (judul hero WISHLIST) · Anaktoria (wordmark tanda tangan)
+------------------------------------------------------------------- */
+@theme {
+  --font-display: var(--font-ramillas), "TT Ramillas", Georgia,
+    "Times New Roman", serif;
+  --font-script: var(--font-anaktoria), "Anaktoria", "Segoe Script", cursive;
+  --font-brand: var(--font-helloparis), "Hello Paris Sans", Georgia,
+    "Times New Roman", serif;
+  --font-sans: var(--font-aileron), "Aileron", "Segoe UI", system-ui,
+    sans-serif;
+
+  --color-paper: #f6eddd;
+  --color-paper-deep: #ece0ca;
+  --color-paper-line: #d9c8ae;
+
+  --color-espresso: #241811;
+  --color-espresso-deep: #1a110b;
+  --color-espresso-soft: #35241a;
+  --color-espresso-line: #4b3527;
+
+  --color-cream: #f3e9d8;
+  --color-cream-dim: #c3b39c;
+
+  --color-tan: #e2bf8f;
+  --color-tan-deep: #cfa76d;
+  --color-ochre: #a06a22;
+
+  --color-ink: #271c14;
+  --color-ink-soft: #6a5843;
+  --color-rust: #8c4326;
+
+  --ease-listo: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-rise: rise 1100ms var(--ease-listo) both;
+  --animate-rise-slow: rise 1500ms var(--ease-listo) both;
+  --animate-fade: fade 1200ms var(--ease-listo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-espresso-deep);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-tan);
+    color: var(--color-espresso-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* grain kertas — tetap, tidak ikut scroll, tidak menghalangi klik */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .rule-cream {
+    border-color: color-mix(in oklab, var(--color-cream) 45%, transparent);
+  }
+
+  .rule-ink {
+    border-color: color-mix(in oklab, var(--color-ink) 18%, transparent);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  .clamp-title {
+    font-size: clamp(3.4rem, 22vw, 21rem);
+  }
+
+  .clamp-script {
+    font-size: clamp(2.5rem, 7.1vw, 7.1rem);
+  }
+}
