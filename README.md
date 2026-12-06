@@ -1,4 +1,4 @@
-# Listo — Wishlist Organizer & Katalog
+# Listo: Wishlist Organizer & Katalog
 
 Branding **Falko Mineia**. Semua data dan foto disimpan di laptop ini, di dalam
 folder `data/`, dan aplikasi berjalan tanpa internet setelah terpasang.
