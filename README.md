@@ -37,11 +37,6 @@ dimuat lokal lewat `next/font/local` (`app/fonts.ts`) — tanpa CDN.
 | Logo monogram `L` + sparkle (sidebar, rail, favicon) | dari gambar pemilik proyek, dibersihkan & diwarnai tan oleh `scripts/make-mark.mjs` | `public/listo-mark.png`, `app/icon.png`, `app/apple-icon.png` |
 | Tagline `Falko Mineia` di bawah logo | Anaktoria | `anaktoria.otf` |
 
-`Hello Paris Sans` dipakai untuk kata `WISHLIST` di hero — bentuknya berornamen
-swash, jadi dipakai sebagai wordmark display, bukan untuk teks panjang. `Stuff`
-tetap TT Ramillas Italic dan diletakkan bertumpuk di bawah judul (bukan
-menimpa), dengan jarak 48px di mobile dan 64px di desktop.
-
 ## Arsitektur lokal
 
 ```
